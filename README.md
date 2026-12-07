@@ -1,6 +1,76 @@
-# Steam-Indie-Games-Analytical-Review
-Our cleaned dataset contains 121 Indies games and 11,845 English player reviews, 100 recent reviews per game. Every game is Indie both by the player’s vote tag and by the developer’s genre list. 
-Games: The average price for games was $14.34, with a median of $14.88 and a range of $0 to $39.99. Seven games were free to play. The share of positive reviews per game ranged from 32.1% to 98.0%, with an average of 75.9% and a median of 76.0%. Because we sampled by rating, the games are spread across Steam’s rating categories are 38 Very Positive, 38 Mixed, 37 Mostly Positive, 6 Overwhelmingly Positive, and 2 Mostly Negative. Total review counts were extremely uneven, from 54 to 746,768. Because of this, the median of 412 reviews describes a typical game better than the mean of 8,184. Estimated owners showed the same pattern, with a median of 35,000 but a mean of 590,000. Most games were recent, with 57 of the 121 were released in 2025 or 2026. 
-Reviews: Of the 11,845 reviews, 72.3% recommended the game (8,561) and 27.7% did not (3,284). Negative reviews were longer, with a median of 40 words compared with 23 for positive reviews. Negative reviews were longer, with a median of 40 words compared with 23 for positive reviews. Negative reviewers had also played less before writing, a median of 3.4 hours compared with 7.5. Playtime had extreme outliers, including one reviewer with nearly 27,000 hours, so we report medians for playtime and review length. 
-By price: Games priced $0.01 to $ 9.99 had the highest average positive rating, 78.6%. Ratings were lower for games priced $20 to 29.99 (69.4%) and $30 or more (68.2%), and free games averaged 74.7%. This suggests that players may judge more expensive games more harshly. However, only 13 games cost $20 to 29.99 and only 3 cost $30 or more, so these averages are not reliable on their own. 
-By genre: Casual (78.6%) and Sports (77.3%) games were rated above the overall average, as was Racing (81.1%), though Racing had only 5 games, Early Access (69.0%) and Massively Multiplayer (68.4%) games were rated lowest. Strategy, RPG, and Simulation games were also below average at 72.5% to 73.2%. 
+What Makes Players Recommend an Indie Game?
+
+CSC366 Final Project, Farmingdale State College
+
+Team: [names]
+
+This project uses Steam data to explore which game features are linked to players recommending, or not recommending, indie games. We collected game details and player reviews from Steam, cleaned the data, calculated summary statistics, and created graphs to show what we found.
+
+Research Questions
+Are certain prices or genres linked to higher recommendation rates?
+What topics come up most in negative reviews?
+How does player sentiment change after a game's release?
+Repository Contents
+File	Description
+Indie_Steam_Data_Collection.ipynb	Collects the game list, game details, player reviews, and owner estimates
+Steam_Project_Data_Cleaning.ipynb	Cleans the raw data and handles missing values
+Steam_Project_Summary_Statistics.ipynb	Summary statistics for the key variables
+[graph file name]	Creates the graphs used in our report and poster
+games_raw.csv / reviews_raw.csv	Data as collected, before cleaning
+games_clean.csv / reviews_clean.csv	Cleaned data used for analysis
+Data Sources
+
+No API key is needed for any of these.
+
+Steam Search page (scraped with BeautifulSoup): list of Indie-tagged games and their review scores
+Steam Store API: price, genres, and release date for each game
+Steam Reviews API: up to 100 of the most recent English reviews per game
+SteamSpy API: estimated number of owners for each game
+
+We do not save reviewer usernames or Steam IDs.
+
+How We Chose Our Sample
+Indie in two ways: each game has the player-voted "Indie" tag on Steam and is listed as "Indie" in its developer's genres.
+At least 50 English reviews, so each game has enough reviews to study.
+Stratified by rating: Steam lists popular games first, so a plain sample would be almost all positively reviewed games. We split games into rating groups using Steam's cutoffs (under 40%, 40–69%, 70–79%, and 80%+ positive) and sampled from each group.
+
+The final dataset has 121 games and 11,845 reviews.
+
+Data Cleaning
+Converted release dates to a date format
+Converted the owner range (for example, "20,000 .. 50,000") into a single average number
+Dropped games whose review totals failed to download
+Filled empty review text with "Unreviewed"
+Checked for duplicate rows
+Key Findings
+72.3% of reviews in our sample recommended the game.
+Cheaper games were recommended more: games priced $0.01–$9.99 averaged 78.6% positive, compared with 69.4% for games priced $20–$29.99.
+Casual games were rated highest among the larger genres (78.6%). Early Access (69.0%) and Massively Multiplayer (68.4%) games were rated lowest.
+Negative reviews were longer and written sooner: a median of 40 words after 3.4 hours of play, compared with 23 words after 7.5 hours for positive reviews.
+Limitations
+Each rating group was given equal weight on purpose, so our sample has more poorly reviewed games than Steam really does. The overall recommendation rate is not typical of Steam as a whole.
+Few indie games with 50+ reviews score below 40% positive, so only 2 games in our sample are rated Mostly Negative.
+We collected the 100 most recent reviews per game, so older games' launch-period reviews are not included.
+Only English reviews were collected.
+How to Run
+Open the notebooks in Google Colab.
+Run them in this order:
+Indie_Steam_Data_Collection.ipynb (about 25–30 minutes; saves the raw CSVs to Google Drive)
+Steam_Project_Data_Cleaning.ipynb
+Steam_Project_Summary_Statistics.ipynb
+[graph file name]
+To skip collecting the data, start at step 2 using the CSV files in this repository.
+
+The libraries used are requests, beautifulsoup4, and pandas, plus [graph libraries, e.g. matplotlib/seaborn]. All are already installed in Colab.
+
+References
+
+Guzsvinecz, T. (2025). Topic modeling of positive and negative reviews of Soulslike video games. Computers, 14(8), 339. https://www.mdpi.com/2073-431X/14/8/339
+
+Guzsvinecz, T., & Szűcs, J. (2023). Length and sentiment analysis of reviews about top-level video game genres on the Steam platform. Computers in Human Behavior, 149, 107955. https://www.sciencedirect.com/science/article/pii/S0747563223003060
+
+Tong, X., Willcock, I., & Sun, Y. (2025). Unraveling player's insights: A comparative analysis of topic modeling techniques on game reviews and video game developers' perspectives. IEEE Transactions on Games, 17(1), 167–180. https://ieeexplore.ieee.org/abstract/document/10552436
+
+Viggiato, M., Lin, D., Hindle, A., & Bezemer, C.-P. (2022). What causes wrong sentiment classifications of game reviews? IEEE Transactions on Games, 14(3), 350–363. https://ieeexplore.ieee.org/abstract/document/9400710
+
+Zukowski, C. (2023, July 18). Was 2022 a bad year for indies? How To Market A Game. https://howtomarketagame.com/2023/07/18/was-2022-a-bad-year-for-indies/
