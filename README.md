@@ -2,7 +2,7 @@
 
 **CSC366 Final Project, Farmingdale State College**
 
-Team: Ahmaed Thomas,
+Team: Ahmaed Thomas,Xavier Smith-Martin, 
 
 This project uses Steam data to explore which game features are linked to players recommending, or not recommending, indie games. We collected game details and player reviews from Steam, cleaned the data, calculated summary statistics, and created graphs to show what we found.
 
